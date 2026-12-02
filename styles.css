@@ -407,3 +407,145 @@ footer h3 {
         scroll-behavior: auto !important;
     }
 }
+
+/* ==========================================
+   V2 - FLEXBOX
+   Mise en page avec Flexbox
+   ========================================== */
+
+/* Header */
+.header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.brand-link {
+    float: none;
+}
+
+#ham {
+    margin-left: auto;
+}
+
+/* Menu responsive */
+#lien.is-open {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Introduction */
+@media (min-width: 768px) {
+    .intro-section {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 2rem;
+    }
+
+    #rob {
+        margin: 0;
+        flex: 0 1 25rem;
+    }
+
+    #p1 {
+        flex: 1;
+        text-align: left;
+    }
+}
+
+/* Galerie */
+.gallery {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 1.25rem;
+}
+
+.gallery img {
+    margin: 0;
+}
+
+/* Événement */
+.event-details {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+}
+
+.event-text {
+    display: block;
+    flex: 1;
+}
+
+#localisation {
+    display: block;
+    flex: 0 0 3.75rem;
+    margin-left: 0;
+}
+
+/* Footer */
+.footer-content {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.footer-col {
+    width: 100%;
+    float: none;
+    margin-bottom: 0;
+}
+
+.footer-bottom {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.5rem;
+}
+
+.copyright {
+    float: none;
+}
+
+/* Tablette et ordinateur */
+@media (min-width: 768px) {
+
+    #lien,
+    #lien.is-open {
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+
+    .footer-content {
+        flex-direction: row;
+        justify-content: space-between;
+    }
+
+    .footer-col {
+        flex: 1;
+        width: auto;
+    }
+
+    .footer-bottom {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+    }
+}
+/* Annuler les floats de V1 */
+.brand-link,
+#ham,
+.footer-col,
+.footer-contact,
+.copyright,
+#ml {
+    float: none;
+}
