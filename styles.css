@@ -549,3 +549,130 @@ footer h3 {
 #ml {
     float: none;
 }
+
+/* ==========================================
+   V3 - CSS GRID
+   Mise en page avec CSS Grid
+   ========================================== */
+
+/* Header */
+.header-top {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+}
+
+.brand-link,
+#ham {
+    float: none;
+}
+
+/* Navigation */
+#lien.is-open {
+    display: grid;
+    grid-template-columns: 1fr;
+}
+
+@media (min-width: 768px) {
+    #lien,
+    #lien.is-open {
+        display: grid;
+        grid-template-columns: repeat(4, auto);
+        justify-content: center;
+        align-items: center;
+        gap: 0.5rem;
+    }
+}
+
+/* Introduction */
+@media (min-width: 768px) {
+    .intro-section {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+        grid-template-areas: "image text";
+        align-items: center;
+        gap: 2rem;
+    }
+
+    #rob {
+        grid-area: image;
+        margin: 0;
+    }
+
+    #p1 {
+        grid-area: text;
+        text-align: left;
+    }
+}
+
+/* Galerie */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: 1.25rem;
+    justify-items: center;
+}
+
+.gallery img {
+    width: 100%;
+    max-width: 14.5rem;
+    margin: 0;
+}
+
+/* Événement */
+.event-details {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas: "text localisation";
+    align-items: center;
+    gap: 1rem;
+}
+
+.event-text {
+    grid-area: text;
+    display: block;
+}
+
+#localisation {
+    grid-area: localisation;
+    display: block;
+    margin: 0;
+}
+
+/* Footer */
+.footer-content {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+}
+
+.footer-col {
+    float: none;
+    width: 100%;
+    margin-bottom: 0;
+}
+
+.footer-contact,
+.copyright,
+#ml {
+    float: none;
+}
+
+.footer-bottom {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+}
+
+/* Tablette et ordinateur */
+@media (min-width: 768px) {
+    .footer-content {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: start;
+    }
+
+    .footer-bottom {
+        grid-template-columns: 1fr auto;
+        align-items: center;
+    }
+}
