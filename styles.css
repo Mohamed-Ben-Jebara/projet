@@ -1,0 +1,551 @@
+/* ==========================================================================
+   V1 - TRADITIONNELLE (float, inline-block, position, display: table)
+   Interdit : Flexbox et Grid | Clearfix obligatoire sur les conteneurs flottants
+   ========================================================================== */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* Clearfix standard pour contenir les éléments flottants */
+.clearfix::after {
+    content: "";
+    display: table;
+    clear: both;
+}
+
+/* Approche Mobile-First */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #061b2b;
+    color: #ffffff;
+    line-height: 1.6;
+    font-size: 1rem;
+}
+
+/* En-tête et navigation */
+header {
+    background-color: #09283d;
+    border-bottom: 2px solid #1a73e8;
+    position: relative;
+}
+
+.header-top {
+    padding: 0.9375rem 1.25rem;
+}
+
+.brand-link {
+    float: left;
+    display: inline-block;
+}
+
+#cr {
+    width: 8.75rem;
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+#ham {
+    float: right;
+    background-color: transparent;
+    color: #ffffff;
+    border: 1px solid #1a73e8;
+    border-radius: 4px;
+    font-size: 1.5rem;
+    line-height: 1;
+    padding: 0.35rem 0.65rem;
+    cursor: pointer;
+}
+
+/* Masqué par défaut sur mobile, affiché via JS (.is-open) ou au-delà de 768px */
+#lien {
+    display: none;
+    background-color: #061b2b;
+    border-top: 1px solid #1a73e8;
+    text-align: center;
+}
+
+#lien.is-open {
+    display: block;
+}
+
+#lien a {
+    display: block;
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid #09283d;
+    transition: color 0.3s ease, background-color 0.3s ease;
+}
+
+#lien a:hover {
+    color: #4da6ff;
+    background-color: #09283d;
+}
+
+/* Bannière Hero */
+.hero {
+    background-color: #0b3048;
+    text-align: center;
+    padding: 2.25rem 1.25rem;
+}
+
+.hero h1 {
+    font-size: clamp(1.5rem, 4vw, 2.25rem);
+    text-transform: uppercase;
+    letter-spacing: 0.06rem;
+}
+
+.hero h1 span {
+    color: #4da6ff;
+}
+
+/* Contenu principal */
+main {
+    width: 92%;
+    max-width: 62.5rem;
+    margin: 0 auto;
+    padding: 2rem 0;
+}
+
+.intro-section {
+    text-align: center;
+    margin-bottom: 2.5rem;
+}
+
+#rob {
+    display: block;
+    width: 100%;
+    max-width: 25rem;
+    height: auto;
+    margin: 0 auto 1.25rem;
+    border: 3px solid #1a73e8;
+    border-radius: 0.75rem;
+    transition: transform 0.3s ease;
+}
+
+#p1 {
+    font-size: clamp(1rem, 2.2vw, 1.15rem);
+    font-weight: 500;
+}
+
+h2 {
+    color: #4da6ff;
+    text-align: center;
+    margin: 2.5rem 0 1.25rem;
+    font-size: clamp(1.25rem, 3vw, 1.6rem);
+    letter-spacing: 0.04rem;
+}
+
+#p2 {
+    text-align: center;
+    max-width: 43.75rem;
+    margin: 0 auto;
+    font-size: 1rem;
+    color: #d1d5db;
+}
+
+/* Galerie en inline-block centré */
+.gallery {
+    text-align: center;
+    margin-top: 1.75rem;
+}
+
+.gallery img {
+    display: inline-block;
+    width: 100%;
+    max-width: 14.5rem;
+    height: 9.5rem;
+    object-fit: cover;
+    margin: 0.625rem;
+    border: 3px solid #1a73e8;
+    border-radius: 0.75rem;
+    vertical-align: middle;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.gallery img:hover,
+#rob:hover {
+    transform: scale(1.04);
+}
+
+/* Section événement (mise en page en table / table-cell) */
+.event-section {
+    margin-top: 3rem;
+}
+
+#rp {
+    background-color: #0b3048;
+    border: 2px solid #1a73e8;
+    border-radius: 0.95rem;
+    padding: 1.5rem;
+    max-width: 37.5rem;
+    margin: 1.25rem auto 0;
+    text-align: center;
+}
+
+.event-details {
+    display: table;
+    width: 100%;
+    margin-bottom: 1.25rem;
+}
+
+.event-text {
+    display: table-cell;
+    vertical-align: middle;
+    text-align: left;
+    padding-right: 0.75rem;
+}
+
+#localisation {
+    display: table-cell;
+    vertical-align: middle;
+    width: 3.75rem;
+    height: 3.75rem;
+    object-fit: cover;
+    border-radius: 0.5rem;
+    margin-left: auto;
+}
+
+#sins {
+    display: inline-block;
+    padding: 0.75rem 1.75rem;
+    background-color: #1a73e8;
+    color: #ffffff;
+    border: none;
+    border-radius: 1.5rem;
+    font-weight: bold;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+#sins:hover {
+    background-color: #1557b0;
+    transform: scale(1.04);
+}
+
+/* Pied de page en float */
+footer {
+    background-color: #03131f;
+    margin-top: 3.75rem;
+    padding: 2.5rem 1.25rem 1.25rem;
+    border-top: 1px solid #09283d;
+}
+
+.footer-content {
+    max-width: 62.5rem;
+    margin: 0 auto 1.75rem;
+}
+
+.footer-col {
+    width: 100%;
+    margin-bottom: 1.5rem;
+}
+
+footer h3 {
+    color: #4da6ff;
+    margin-bottom: 0.85rem;
+    font-size: 1rem;
+}
+
+#acc ul {
+    list-style: none;
+}
+
+#acc li {
+    margin-bottom: 0.35rem;
+}
+
+#acc a {
+    color: #d1d5db;
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: color 0.2s ease;
+}
+
+#acc a:hover {
+    color: #ffffff;
+}
+
+.footer-contact p {
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+    color: #d1d5db;
+}
+
+.footer-contact img {
+    display: inline-block;
+    vertical-align: middle;
+    margin-right: 0.5rem;
+}
+
+#email,
+#local {
+    width: 1.125rem;
+    height: 1.125rem;
+    object-fit: contain;
+}
+
+.footer-bottom {
+    max-width: 62.5rem;
+    margin: 0 auto;
+    padding-top: 1.25rem;
+    border-top: 1px solid #09283d;
+    font-size: 0.82rem;
+    color: #9ca3af;
+}
+
+.copyright {
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+#ml {
+    color: #4da6ff;
+    text-decoration: none;
+}
+
+#ml:hover {
+    text-decoration: underline;
+}
+
+/* ==========================================================================
+   POINTS DE RUPTURE RESPONSIVE (Mobile-First)
+   ========================================================================== */
+
+/* Tablette et plus (768px) */
+@media (min-width: 768px) {
+    .header-top {
+        padding: 1rem 2rem;
+    }
+
+    #ham {
+        display: none;
+    }
+
+    #lien,
+    #lien.is-open {
+        display: block;
+        padding: 0.85rem 1rem;
+    }
+
+    #lien a {
+        display: inline-block;
+        border-bottom: none;
+        padding: 0.25rem 1rem;
+        margin: 0 0.5rem;
+    }
+
+    #lien a:hover {
+        background-color: transparent;
+    }
+
+    .footer-col {
+        float: left;
+        width: 48%;
+        margin-bottom: 0;
+    }
+
+    .footer-contact {
+        float: right;
+    }
+
+    .copyright {
+        float: left;
+        margin-bottom: 0;
+    }
+
+    #ml {
+        float: right;
+    }
+}
+
+/* Grand écran (1024px) */
+@media (min-width: 1024px) {
+    main {
+        padding: 2.75rem 0;
+    }
+
+    #rp {
+        padding: 2rem;
+    }
+}
+
+/* ==========================================================================
+   ACCESSIBILITÉ ET ERGONOMIE
+   ========================================================================== */
+
+/* Zones tactiles agrandies sur écrans tactiles */
+@media (pointer: coarse) {
+    #ham {
+        padding: 0.6rem 0.9rem;
+    }
+
+    #lien a {
+        padding: 0.85rem 1.15rem;
+    }
+
+    #sins {
+        padding: 0.95rem 2rem;
+    }
+}
+
+/* Respect des préférences de mouvement réduit */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* ==========================================
+   V2 - FLEXBOX
+   Mise en page avec Flexbox
+   ========================================== */
+
+/* Header */
+.header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.brand-link {
+    float: none;
+}
+
+#ham {
+    margin-left: auto;
+}
+
+/* Menu responsive */
+#lien.is-open {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Introduction */
+@media (min-width: 768px) {
+    .intro-section {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 2rem;
+    }
+
+    #rob {
+        margin: 0;
+        flex: 0 1 25rem;
+    }
+
+    #p1 {
+        flex: 1;
+        text-align: left;
+    }
+}
+
+/* Galerie */
+.gallery {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 1.25rem;
+}
+
+.gallery img {
+    margin: 0;
+}
+
+/* Événement */
+.event-details {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+}
+
+.event-text {
+    display: block;
+    flex: 1;
+}
+
+#localisation {
+    display: block;
+    flex: 0 0 3.75rem;
+    margin-left: 0;
+}
+
+/* Footer */
+.footer-content {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.footer-col {
+    width: 100%;
+    float: none;
+    margin-bottom: 0;
+}
+
+.footer-bottom {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.5rem;
+}
+
+.copyright {
+    float: none;
+}
+
+/* Tablette et ordinateur */
+@media (min-width: 768px) {
+
+    #lien,
+    #lien.is-open {
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+
+    .footer-content {
+        flex-direction: row;
+        justify-content: space-between;
+    }
+
+    .footer-col {
+        flex: 1;
+        width: auto;
+    }
+
+    .footer-bottom {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+    }
+}
+/* Annuler les floats de V1 */
+.brand-link,
+#ham,
+.footer-col,
+.footer-contact,
+.copyright,
+#ml {
+    float: none;
+}
