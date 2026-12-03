@@ -238,3 +238,30 @@ h2 {
     scroll-behavior: auto !important;
   }
 }
+
+/* Correctifs d'accessibilité et de responsive */
+:focus-visible {
+  outline: 3px solid #93c5fd;
+  outline-offset: 3px;
+}
+
+.gallery img[role="button"] {
+  cursor: pointer;
+}
+
+#sins {
+  max-width: 100%;
+  white-space: normal;
+}
+
+@media (max-width: 360px) {
+  #rp {
+    padding: 1rem !important;
+  }
+
+  #sins {
+    width: 100%;
+    padding: 0.75rem 0.5rem !important;
+    font-size: 0.85rem;
+  }
+}
