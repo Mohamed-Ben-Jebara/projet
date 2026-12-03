@@ -38,7 +38,6 @@ header {
 
 .brand-link {
     float: left;
-    display: inline-block;
 }
 
 #cr {
@@ -405,5 +404,45 @@ footer h3 {
         transition-duration: 0.01ms !important;
         animation-duration: 0.01ms !important;
         scroll-behavior: auto !important;
+    }
+}
+
+/* Correctifs d'ergonomie et de responsive */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+.gallery img:focus-visible {
+    outline: 3px solid #93c5fd;
+    outline-offset: 3px;
+}
+
+.gallery img[role="button"] {
+    cursor: pointer;
+}
+
+#localisation {
+    display: table-cell;
+    width: 3.75rem;
+    min-width: 3.75rem;
+    height: 3.75rem;
+    vertical-align: middle;
+    object-fit: cover;
+    border-radius: 0.5rem;
+}
+
+#sins {
+    max-width: 100%;
+    white-space: normal;
+}
+
+@media (max-width: 360px) {
+    #rp {
+        padding: 1rem;
+    }
+
+    #sins {
+        width: 100%;
+        padding: 0.75rem 0.5rem;
+        font-size: 0.85rem;
     }
 }
