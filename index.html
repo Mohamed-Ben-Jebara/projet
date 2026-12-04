@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Club Robotique</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="javascript.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <div class="header-top">
+        <a href="#" class="brand-link">
+          <img src="logo.jpg" alt="Logo Club Robotique" id="cr" />
+        </a>
+        <button
+          type="button"
+          id="ham"
+          aria-label="Ouvrir ou fermer le menu"
+          aria-expanded="false"
+          aria-controls="lien"
+        >
+          &#9776;
+        </button>
+      </div>
+      <nav id="lien" aria-label="Navigation principale">
+        <a href="#">Accueil</a>
+        <a href="#mission">Projets</a>
+        <a href="#evenement">Événements</a>
+        <a href="#mission">Membres</a>
+        <a href="#contact-footer">Contact</a>
+      </nav>
+    </header>
+
+    <section class="hero" aria-label="Présentation">
+      <h1>Découvrez le <span>Club Robotique</span></h1>
+    </section>
+
+    <main>
+      <section class="intro-section">
+        <img
+          src="club.jpg"
+          alt="Membres du Club Robotique en atelier"
+          id="rob"
+        />
+        <p id="p1">
+          Explorez l'innovation, construisez l'avenir.<br />
+          Rejoignez notre communauté de passionnés !
+        </p>
+      </section>
+
+      <section id="mission">
+        <h2>NOTRE MISSION</h2>
+        <p id="p2">
+          Le club robotique célèbre nos divers événements pour l'innovation dans
+          nos projets, pour créer des solutions et partager nos connaissances.
+        </p>
+        <figure class="gallery">
+          <img
+            src="drone.jpg"
+            alt="Drone conçu par le Club Robotique"
+            class="gallery-item"
+          />
+          <img
+            src="voiture.jpg"
+            alt="Voiture autonome du Club Robotique"
+            class="gallery-item"
+          />
+          <img
+            src="pince.jpg"
+            alt="Bras robotique et pince articulée"
+            class="gallery-item"
+          />
+        </figure>
+      </section>
+
+      <section id="evenement" class="event-section">
+        <h2>REJOIGNEZ-NOUS AUX<br />PORTES OUVERTES !</h2>
+        <div id="rp">
+          <div class="event-details">
+            <div class="event-text">
+              <p>
+                <strong>SAMEDI 26 OCTOBRE</strong><br />
+                9H - 17H<br />
+                BÂTIMENT ESPACE TECH
+              </p>
+            </div>
+            <img
+              src="local.jpg"
+              alt="Plan d'accès Espace Tech"
+              id="localisation"
+            />
+          </div>
+          <button type="button" id="sins">S'INSCRIRE À L'ÉVÉNEMENT</button>
+        </div>
+      </section>
+    </main>
+
+    <footer id="contact-footer">
+      <div class="footer-content">
+        <div id="acc" class="footer-col">
+          <h3>NAVIGATION</h3>
+          <ul>
+            <li><a href="#">Accueil</a></li>
+            <li><a href="#mission">Projets</a></li>
+            <li><a href="#evenement">Événements</a></li>
+            <li><a href="#mission">Membres</a></li>
+            <li><a href="#contact-footer">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-contact footer-col">
+          <h3>CONTACT</h3>
+          <p>
+            <img src="email_logo.jpg" alt="Icône e-mail" id="email" />
+            <span>info@gmail.com</span>
+          </p>
+          <p>
+            <img src="localisation.jpg" alt="Icône localisation" id="local" />
+            <span>Campus Espace Tech</span>
+          </p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span class="copyright"
+          >© 2026 Club Robotique Campus. Tous droits réservés.</span
+        >
+        <a href="#" id="ml">Mentions légales</a>
+      </div>
+    </footer>
+  </body>
+</html>
