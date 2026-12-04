@@ -425,14 +425,59 @@ footer h3 {
 }
 
 #ham {
-    margin-left: auto;
+        display: block;
+        margin-left: auto;
+        font-size: 28px;
+        color: black;
+        background: transparent;
+        border: none;
+        cursor: pointer;
 }
 
 /* Menu responsive */
+/* Menu responsive */
+#ham {
+    display: block;
+    cursor: pointer;
+}
+
+#lien {
+    display: none;
+    flex-direction: column;
+    background-color: #061b2b;
+    border-top: 1px solid #1a73e8;
+    text-align: center;
+}
+
 #lien.is-open {
     display: flex;
-    flex-direction: column;
 }
+
+/* Mobile */
+@media (max-width: 767px) {
+    #ham {
+        display: block;
+        color: #ffffff;
+    }
+}
+
+/* Tablette et ordinateur */
+@media (min-width: 768px) {
+    #ham {
+        display: block;
+    }
+
+    #lien {
+        display: none;
+        flex-direction: column;
+    }
+
+    #lien.is-open {
+        display: flex;
+    }
+}
+
+
 
 /* Introduction */
 @media (min-width: 768px) {
